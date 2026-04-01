@@ -1,0 +1,65 @@
+---
+title: "Introduction"
+description: "LARDON is a Python CLI for reconstructing LArTPC data from DUNE and ProtoDUNE experiments."
+---
+
+LARDON (**L**iquid **A**rgon **R**econstruction **D**one in pyth**ON**) is a command-line reconstruction framework for liquid argon time projection chamber (LArTPC) detectors. It reads raw HDF5 readout files produced by DUNE and ProtoDUNE detectors and produces fully reconstructed physics objects — hits, 2D and 3D tracks, and photon detection signals — stored in HDF5 output files.
+
+LARDON is used in the DUNE and ProtoDUNE experimental programs at CERN and Fermilab. It supports both the charge readout (TPC) and light readout (PDS) systems, and can process data from a range of detector geometries with a common interface.
+
+## What LARDON does
+
+The reconstruction pipeline covers the full chain from raw waveform data to physics objects:
+
+- **Signal processing** — pedestal estimation, noise filtering, and coherent noise removal on TPC wire waveforms
+- **Hit finding** — identifies signal regions of interest on each wire view
+- **2D track reconstruction** — Hough-transform-based track seeding with Kalman filter refinement, per detector module
+- **3D track reconstruction** — combines 2D tracks from multiple wire views into 3D space points
+- **PDS reconstruction** — processes photon detection system waveforms, finds peaks, and clusters light signals
+- **TPC–PDS matching** — correlates reconstructed charge tracks with light clusters for full event reconstruction
+
+## Supported detectors
+
+LARDON supports the following detector configurations, specified with the `-det` flag:
+
+| Detector key | Description |
+|---|---|
+| `pdvd` | ProtoDUNE Vertical Drift (CERN) |
+| `pdhd` | ProtoDUNE Horizontal Drift (CERN) |
+| `cbtop` | VD Coldbox — top volume |
+| `cbbot` | VD Coldbox — bottom volume |
+| `cb1top` | VD Coldbox 1 — top volume |
+| `cb1bot` | VD Coldbox 1 — bottom volume |
+| `50l` | 50L prototype |
+| `dp` | Dual Phase prototype |
+
+<Note>
+PDS reconstruction is configured for `pdvd` and `cbbot` only. It does not work for `pdhd`, and is not configured for the other coldbox variants or smaller prototypes.
+</Note>
+
+## Key capabilities
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install LARDON and its Pixi-managed dependencies on Linux or macOS.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Run your first reconstruction in under 5 minutes with a worked example.
+  </Card>
+  <Card title="Command reference" icon="terminal" href="/running/command-reference">
+    Full reference for every CLI flag LARDON accepts.
+  </Card>
+  <Card title="Reconstruction pipeline" icon="diagram-project" href="/pipeline/overview">
+    Understand how LARDON processes raw data into reconstructed tracks.
+  </Card>
+</CardGroup>
+
+## Dependency management with Pixi
+
+LARDON uses [Pixi](https://pixi.sh) to manage its Python dependencies and environments. Pixi resolves and installs all required packages — including `numpy`, `scipy`, `numba`, `h5py`, `scikit-learn`, and `xrootd` — in isolated, reproducible environments.
+
+You do not need an existing Python installation or conda environment to use LARDON. Pixi handles everything.
+
+<Tip>
+If you previously installed `xrootd` via conda, remove it before using LARDON. See the [installation guide](/installation) for details.
+</Tip>

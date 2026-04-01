@@ -1,0 +1,106 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "LARDON",
+  "projectDescription": "A Python-based CLI tool for reconstructing liquid argon time projection chamber (LArTPC) data from DUNE and ProtoDUNE experiments.",
+  "theme": "aspen",
+  "primaryColor": "#ddc33b",
+  "lightColor": "#233a50",
+  "darkColor": "#858ea0",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/environment",
+              "configuration/detector-settings",
+              "configuration/reco-parameters"
+            ]
+          },
+          {
+            "group": "Running LARDON",
+            "pages": [
+              "running/command-reference",
+              "running/detectors",
+              "running/examples"
+            ]
+          },
+          {
+            "group": "Reconstruction Pipeline",
+            "pages": [
+              "pipeline/overview",
+              "pipeline/signal-processing",
+              "pipeline/track-reconstruction",
+              "pipeline/pds-reconstruction"
+            ]
+          },
+          {
+            "group": "Visualization & Output",
+            "pages": [
+              "output/control-plots",
+              "output/output-files",
+              "output/conventions"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Multi-detector support: cb1top, cb1bot, cbtop, cbbot, dp, 50l, pdhd, pdvd",
+    "TPC/charge reconstruction with 2D and 3D track finding",
+    "Photon Detection System (PDS) reconstruction and TPC-PDS matching",
+    "Multi-pass noise filtering: FFT low-pass, coherent noise removal, median filter",
+    "Pedestal estimation and signal ROI masking",
+    "Hough-transform-based 2D track finding with Kalman filter refinement",
+    "3D track reconstruction from multi-view 2D tracks",
+    "Cross-module and cross-cathode track stitching",
+    "Single-hit (blip) finder for isolated charge depositions",
+    "Gallery mode for visual inspection of PDVD data",
+    "Online monitoring mode with live event displays",
+    "Pixi-managed environments: prod, test, default",
+    "HDF5 output with reconstructed hits, tracks, and debug info"
+  ],
+  "publicApiSurface": [
+    "lardon -det <detector> -run <run> -sub <subfile> [-trk] [-pds]",
+    "-det: cb1top | cb1bot | cbtop | cbbot | dp | 50l | pdhd | pdvd",
+    "-run <run_number>",
+    "-sub <subfile>",
+    "-n <nb_events>",
+    "-skip <nb_to_skip>",
+    "-event <event_number>",
+    "-out <extra_output_name>",
+    "-file <full_file_path>",
+    "-flow <dataflow_nb>",
+    "-writer <writer_nb>",
+    "-serv <server_nb>",
+    "-hash <ab/cd>",
+    "-pulse (charge pulsing/calibration mode)",
+    "-online (online monitoring mode)",
+    "-gallery <beam|top|bottom|both> (PDVD only)",
+    "workflow.charge_signal_proc(deb, is_online)",
+    "workflow.charge_reco(deb, is_online)",
+    "workflow.charge_reco_whole(is_online)",
+    "workflow.pds_signal_proc()",
+    "workflow.pds_reco()",
+    "workflow.match_charge_and_pds()",
+    "plot.plot_event_display_per_daqch()",
+    "plot.plot_event_display_per_view()",
+    "plot.plot_wvf_current_daqch([ch1, ch2, ...])",
+    "plot.plot_noise_daqch(noise_type='raw'|'filt')",
+    "plot.plot_2dview_hits()",
+    "plot.plot_2dview_2dtracks()",
+    "plot.plot_3d()",
+    "plot.draw_pds_ED(draw_peak=True, roi=True)"
+  ]
+}
